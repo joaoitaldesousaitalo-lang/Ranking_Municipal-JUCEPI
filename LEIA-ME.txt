@@ -1,0 +1,12 @@
+RANKING MUNICIPAL — JUCEPI | NOVEMBRO 2026
+1. Extraia todos os arquivos do ZIP em uma nova pasta.
+2. Abra a pasta no Visual Studio Code (Arquivo > Abrir pasta).
+3. Abra index.html no navegador (ou use Live Server).
+4. Clique no nome de um município para abrir a página individual.
+Não exige instalação de bibliotecas nem acesso à internet para visualizar dados e gráficos.
+Fonte: Relatório Mensal de Novembro(3).pdf; 224 linhas extraídas, posições 1–224.
+Os arquivos dados/municipios.json e dados/municipios.js contêm os mesmos dados. O site utiliza municipios.js para funcionar mesmo via file://. Caso altere os dados, mantenha ambos sincronizados.
+Os componentes de pontuação e os totais foram preservados mesmo quando não coincidem aritmeticamente. Sem séries históricas ou logomarcas oficiais. Protótipo de apresentação, não portal oficial.
+
+
+Atualização institucional: cabeçalho e rodapé com emblemas recortados das capturas fornecidas. Substitua por imagens oficiais em alta resolução antes de publicar. Links não identificados nas capturas são exibidos como texto, sem links fictícios. Contatos transcritos da captura, verificar antes de publicar.
