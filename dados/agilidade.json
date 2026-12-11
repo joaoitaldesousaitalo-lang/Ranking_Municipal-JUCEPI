@@ -1,0 +1,106 @@
+{
+    "ano": 2026,
+    "mes_referencia": "Novembro",
+    "meses": [
+        "Jan", "Fev", "Mar", "Abr", "Mai", "Jun",
+        "Jul", "Ago", "Set", "Out", "Nov"
+    ],
+    "municipios": [
+        {
+            "nome": "Betânia do Piauí",
+            "historico": [217, 216, 217, 219, 217, 61, 47, 36, 73, 72, 30],
+            "anterior": 72,
+            "atual": 30,
+            "evolucao_mensal": 42,
+            "evolucao_acumulada": 187
+        },
+        {
+            "nome": "Ipiranga do Piauí",
+            "historico": [43, 109, 122, 130, 104, 54, 24, 21, 4, 33, 4],
+            "anterior": 33,
+            "atual": 4,
+            "evolucao_mensal": 29,
+            "evolucao_acumulada": 39
+        },
+        {
+            "nome": "São José do Piauí",
+            "historico": [66, 93, 97, 52, 189, 121, 5, 35, 2, 29, 9],
+            "anterior": 29,
+            "atual": 9,
+            "evolucao_mensal": 20,
+            "evolucao_acumulada": 57
+        },
+        {
+            "nome": "Buriti dos Montes",
+            "historico": [100, 104, 84, 108, 110, 19, 31, 20, 53, 22, 7],
+            "anterior": 22,
+            "atual": 7,
+            "evolucao_mensal": 15,
+            "evolucao_acumulada": 93
+        },
+        {
+            "nome": "Campo Largo",
+            "historico": [180, 67, 163, 93, 185, 33, 54, 65, 152, 36, 31],
+            "anterior": 36,
+            "atual": 31,
+            "evolucao_mensal": 5,
+            "evolucao_acumulada": 149
+        },
+        {
+            "nome": "São José do Peixe",
+            "historico": [156, 206, 197, 208, 210, 89, 28, 23, 64, 94, 89],
+            "anterior": 94,
+            "atual": 89,
+            "evolucao_mensal": 5,
+            "evolucao_acumulada": 67
+        },
+        {
+            "nome": "Cocal dos Alves",
+            "historico": [94, 89, 91, 63, 78, 93, 7, 11, 26, 5, 8],
+            "anterior": 5,
+            "atual": 8,
+            "evolucao_mensal": -3,
+            "evolucao_acumulada": 86
+        },
+        {
+            "nome": "Coronel José Dias",
+            "historico": [158, 132, 118, 98, 106, 39, 12, 29, 54, 39, 45],
+            "anterior": 39,
+            "atual": 45,
+            "evolucao_mensal": -6,
+            "evolucao_acumulada": 113
+        },
+        {
+            "nome": "Jerumenha",
+            "historico": [159, 194, 180, 137, 160, 76, 35, 97, 31, 88, 100],
+            "anterior": 88,
+            "atual": 100,
+            "evolucao_mensal": -12,
+            "evolucao_acumulada": 59
+        },
+        {
+            "nome": "Cristino Castro",
+            "historico": [33, 54, 63, 38, 29, 1, 1, 8, 5, 3, 26],
+            "anterior": 3,
+            "atual": 26,
+            "evolucao_mensal": -23,
+            "evolucao_acumulada": 7
+        },
+        {
+            "nome": "Tanque do Piauí",
+            "historico": [93, 111, 108, 129, 151, 32, 32, 41, 104, 8, 50],
+            "anterior": 8,
+            "atual": 50,
+            "evolucao_mensal": -42,
+            "evolucao_acumulada": 43
+        },
+        {
+            "nome": "Monsenhor Gil",
+            "historico": [73, 26, 55, 57, 23, 21, 62, 10, 29, 10, 60],
+            "anterior": 10,
+            "atual": 60,
+            "evolucao_mensal": -50,
+            "evolucao_acumulada": 13
+        }
+    ]
+}
