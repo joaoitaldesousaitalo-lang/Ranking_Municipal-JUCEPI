@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ranking de Agilidade | JUCEPI</title>
+
+    <link rel="stylesheet" href="agilidade.css">
+
+    <!-- Biblioteca de gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
+
+    <script src="agilidade.js" defer></script>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO INSTITUCIONAL -->
+
+    <header class="cabecalho">
+
+        <div class="identidade">
+            <img
+    src="imagens/emblema-cabecalho.png"
+    alt="Emblema institucional da JUCEPI"
+    class="emblema-cabecalho"
+>
+
+            <div class="identidade-texto">
+
+                <span class="instituicao">
+                    JUNTA COMERCIAL DO PIAUÍ — JUCEPI
+                </span>
+
+                <h1>Ranking de Agilidade dos Municípios</h1>
+
+                <p>
+                    Acompanhamento da evolução e do desempenho municipal
+                </p>
+
+            </div>
+
+            <div class="periodo-atual">
+                NOVEMBRO / 2026
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- MENU DE NAVEGAÇÃO -->
+
+    <nav class="menu">
+
+        <a href="index.html">
+            Ranking Municipal
+        </a>
+
+        <a href="agilidade.html" class="ativo" aria-current="page">
+            Ranking de Agilidade
+        </a>
+
+        <a href="#evolucao">
+            Evolução acumulada
+        </a>
+
+        <a href="#historico">
+            Histórico mensal
+        </a>
+
+    </nav>
+
+    <main class="container">
+
+        <!-- APRESENTAÇÃO -->
+
+        <section class="apresentacao">
+
+            <span class="subtitulo">
+                JUCEPI · PACTO PELO PIAUÍ
+            </span>
+
+            <h2>Desempenho e evolução municipal</h2>
+
+            <p>
+                Acompanhe a evolução das posições dos municípios
+                participantes, considerando o desempenho mensal
+                e os resultados acumulados ao longo de 2026.
+            </p>
+
+        </section>
+
+        <!-- FILTROS -->
+
+        <section class="painel filtros">
+
+            <h2>Período e município</h2>
+
+            <div class="grade-filtros">
+
+                <div class="campo">
+
+                    <label for="filtro-ano">Ano</label>
+
+                    <select id="filtro-ano">
+                        <option value="2026">2026</option>
+                    </select>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="filtro-mes">
+                        Mês de referência
+                    </label>
+
+                    <select id="filtro-mes">
+
+                        <option value="1">Fevereiro</option>
+                        <option value="2">Março</option>
+                        <option value="3">Abril</option>
+                        <option value="4">Maio</option>
+                        <option value="5">Junho</option>
+                        <option value="6">Julho</option>
+                        <option value="7">Agosto</option>
+                        <option value="8">Setembro</option>
+                        <option value="9">Outubro</option>
+                        <option value="10" selected>Novembro</option>
+
+                    </select>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="filtro-municipio">
+                        Município
+                    </label>
+
+                    <select id="filtro-municipio">
+
+                        <option value="todos">
+                            Todos os municípios
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button id="limpar-filtros" type="button">
+                    Limpar filtros
+                </button>
+
+            </div>
+
+        </section>
+
+        <p id="status-dados" role="status" aria-live="polite">
+            Aguardando carregamento dos dados...
+        </p>
+
+        <!-- INDICADORES -->
+
+        <section id="indicadores">
+
+            <div class="titulo-secao">
+
+                <h2>Indicadores de desempenho</h2>
+
+                <p>Resumo dos resultados do período selecionado.</p>
+
+            </div>
+
+            <div class="grade-indicadores">
+
+                <article class="indicador">
+
+                    <span>Municípios exibidos</span>
+
+                    <strong id="total-municipios">--</strong>
+
+                    <small>Municípios acompanhados</small>
+
+                </article>
+
+                <article class="indicador">
+
+                    <span>Melhor posição atual</span>
+
+                    <strong id="melhor-posicao">--</strong>
+
+                    <small id="melhor-municipio">--</small>
+
+                </article>
+
+                <article class="indicador">
+
+                    <span>Evolução mediana mensal</span>
+
+                    <strong id="mediana-mensal">--</strong>
+
+                    <small>Comparação com o mês anterior</small>
+
+                </article>
+
+                <article class="indicador">
+
+                    <span>Mediana acumulada no ano</span>
+
+                    <strong id="mediana-acumulada">--</strong>
+
+                    <small>Desde janeiro de 2026</small>
+
+                </article>
+
+                <article class="indicador indicador-positivo">
+
+                    <span>Municípios que melhoraram</span>
+
+                    <strong id="percentual-melhoraram">--</strong>
+
+                    <small id="quantidade-melhoraram">--</small>
+
+                </article>
+
+                <article class="indicador indicador-negativo">
+
+                    <span>Municípios que pioraram</span>
+
+                    <strong id="percentual-pioraram">--</strong>
+
+                    <small id="quantidade-pioraram">--</small>
+
+                </article>
+
+                <article class="indicador indicador-positivo">
+
+                    <span>Maior evolução mensal</span>
+
+                    <strong id="maior-evolucao">--</strong>
+
+                    <small id="municipio-evolucao">--</small>
+
+                </article>
+
+                <article class="indicador indicador-negativo">
+
+                    <span>Maior queda mensal</span>
+
+                    <strong id="maior-queda">--</strong>
+
+                    <small id="municipio-queda">--</small>
+
+                </article>
+
+            </div>
+
+            <p id="municipios-estaveis"></p>
+
+        </section>
+
+        <!-- TABELA E EVOLUÇÃO ACUMULADA -->
+
+        <section class="grade-analise">
+
+            <article class="painel">
+
+                <div class="titulo-secao">
+
+                    <h2>Ranking de evolução mensal</h2>
+
+                    <p id="periodo-comparacao">
+                        Comparação entre outubro e novembro de 2026
+                    </p>
+
+                </div>
+
+                <div class="tabela-container">
+
+                    <table class="tabela-ranking">
+
+                        <thead>
+
+                            <tr>
+                                <th scope="col">Rank.</th>
+                                <th scope="col">Município</th>
+                                <th scope="col">Anterior</th>
+                                <th scope="col">Atual</th>
+                                <th scope="col">Evolução</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="tabela-agilidade">
+
+                            <!-- Preenchido pelo JavaScript -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+            <!-- GRÁFICO ACUMULADO -->
+
+            <article class="painel" id="evolucao">
+
+                <div class="titulo-secao">
+
+                    <h2>Evolução acumulada no ano</h2>
+
+                    <p>
+                        Posições ganhas ou perdidas desde janeiro.
+                    </p>
+
+                </div>
+
+                <div class="grafico-acumulado">
+
+                    <canvas id="grafico-acumulado"
+                        role="img"
+                        aria-label="Gráfico de evolução acumulada dos municípios">
+                    </canvas>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- HISTÓRICO MENSAL -->
+
+        <section id="historico">
+
+            <div class="titulo-secao">
+
+                <h2>Séries históricas mensais</h2>
+
+                <p>
+                    Acompanhamento das posições de cada município
+                    ao longo de 2026. Quanto menor a posição,
+                    melhor o desempenho.
+                </p>
+
+            </div>
+
+            <div class="grade-historico" id="historico-municipios">
+
+                <!-- Cartões e gráficos gerados pelo JavaScript -->
+
+            </div>
+
+        </section>
+
+        <!-- LEGENDA -->
+
+        <section class="painel legenda">
+
+            <h3>Legenda de desempenho</h3>
+
+            <div class="itens-legenda">
+
+                <span class="positivo">
+                    ↑ Evolução positiva
+                </span>
+
+                <span class="negativo">
+                    ↓ Queda de posição
+                </span>
+
+                <span class="neutro">
+                    — Posição estável
+                </span>
+
+            </div>
+
+        </section>
+
+        <section class="fonte-dados">
+
+            <p>
+                Fonte: JUCEPI — Ranking de Agilidade dos Municípios 2026.
+            </p>
+
+            <p>
+                Base de acompanhamento composta pelos 12 municípios
+                presentes no relatório de referência.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ INSTITUCIONAL -->
+
+    <footer class="rodape">
+
+        <div class="rodape-conteudo">
+         <img
+    src="imagens/emblema-jucepi.png"
+    alt="Emblema institucional da JUCEPI"
+    class="emblema-rodape"
+>   
+
+
+            <div>
+
+                <h3>JUCEPI · PACTO PELO PIAUÍ</h3>
+
+                <p>Junta Comercial do Estado do Piauí</p>
+
+                <p>jucepi@jucepi.pi.gov.br</p>
+
+            </div>
+
+            <div>
+
+                <p>Ranking de Agilidade dos Municípios</p>
+
+                <p>Novembro / 2026</p>
+
+                <a href="index.html">
+                    Voltar ao Ranking Municipal
+                </a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,908 @@
+/* ==========================================
+   RANKING DE AGILIDADE - JUCEPI
+   IDENTIDADE VISUAL INSTITUCIONAL
+========================================== */
+
+:root {
+    --azul-principal: #034EA2;
+    --azul-secundario: #0757A8;
+    --azul-escuro: #1E40AF;
+    --azul-claro: #EAF2FB;
+
+    --fundo: #F2F5F7;
+    --branco: #FFFFFF;
+    --texto: #263746;
+    --texto-secundario: #536976;
+    --borda: #DFE6ED;
+
+    --verde: #16834B;
+    --verde-claro: #EAF6EF;
+
+    --vermelho: #C43838;
+    --vermelho-claro: #FCEEEE;
+
+    --cinza: #64748B;
+
+    --sombra: 0 3px 12px rgba(15, 40, 70, 0.06);
+}
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+button,
+select {
+    font: inherit;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+a,
+select {
+    -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+    outline: 3px solid #79B5F5;
+    outline-offset: 3px;
+}
+
+/* CABEÇALHO INSTITUCIONAL */
+
+.cabecalho {
+    background: var(--azul-principal);
+    color: var(--branco);
+    padding: 30px 5%;
+    border-bottom: 4px solid #2877C5;
+}
+
+.identidade {
+    max-width: 1500px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.instituicao {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+    color: #D6E8FF;
+}
+
+.identidade-texto h1 {
+    font-size: 29px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 6px;
+}
+
+.identidade-texto p {
+    font-size: 13px;
+    color: #D6E8FF;
+}
+
+.periodo-atual {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.10);
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* MENU DE NAVEGAÇÃO */
+
+.menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 10px 5%;
+    background: var(--branco);
+    border-bottom: 1px solid var(--borda);
+    box-shadow: var(--sombra);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.menu a {
+    color: var(--azul-principal);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 5px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.menu a:hover {
+    background: var(--azul-claro);
+}
+
+.menu a.ativo {
+    background: var(--azul-principal);
+    color: var(--branco);
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.container {
+    width: 94%;
+    max-width: 1500px;
+    margin: 28px auto 45px;
+}
+
+.apresentacao {
+    margin-bottom: 24px;
+}
+
+.subtitulo {
+    color: var(--azul-secundario);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.apresentacao h2 {
+    color: var(--azul-principal);
+    font-size: 25px;
+    margin: 7px 0;
+}
+
+.apresentacao p {
+    color: var(--texto-secundario);
+    font-size: 13px;
+    max-width: 850px;
+}
+
+/* PAINÉIS */
+
+.painel {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: var(--sombra);
+    min-width: 0;
+}
+
+.painel h2 {
+    color: var(--azul-principal);
+    font-size: 18px;
+}
+
+/* FILTROS */
+
+.filtros {
+    margin-bottom: 15px;
+}
+
+.filtros h2 {
+    margin-bottom: 17px;
+}
+
+.grade-filtros {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 2fr auto;
+    gap: 16px;
+    align-items: end;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.campo label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--texto-secundario);
+}
+
+.campo select {
+    width: 100%;
+    height: 41px;
+    padding: 0 11px;
+    color: var(--texto);
+    border: 1px solid #CCD7E3;
+    border-radius: 5px;
+    background: #FAFCFE;
+    cursor: pointer;
+}
+
+.campo select:focus {
+    outline: 2px solid #B9D8F8;
+    border-color: var(--azul-secundario);
+}
+
+#limpar-filtros {
+    background: var(--azul-principal);
+    color: var(--branco);
+    padding: 0 20px;
+    height: 41px;
+    border: none;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#limpar-filtros:hover {
+    background: #023B7C;
+}
+
+/* STATUS DO CARREGAMENTO */
+
+#status-dados {
+    font-size: 12px;
+    color: var(--texto-secundario);
+    margin-bottom: 20px;
+}
+
+#status-dados:empty {
+    display: none;
+}
+
+#status-dados.erro {
+    color: var(--vermelho);
+    background: var(--vermelho-claro);
+    border-radius: 5px;
+    padding: 12px;
+}
+
+/* TÍTULOS DAS SEÇÕES */
+
+.titulo-secao {
+    margin-bottom: 17px;
+}
+
+.titulo-secao h2 {
+    color: var(--azul-principal);
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.titulo-secao p {
+    color: var(--texto-secundario);
+    font-size: 12px;
+}
+
+/* INDICADORES DE DESEMPENHO */
+
+#indicadores {
+    margin: 24px 0;
+}
+
+.grade-indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.indicador {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-top: 3px solid var(--azul-secundario);
+    border-radius: 7px;
+    padding: 18px;
+    min-height: 138px;
+    box-shadow: var(--sombra);
+}
+
+.indicador span {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--texto-secundario);
+}
+
+.indicador strong {
+    color: var(--azul-principal);
+    font-size: 31px;
+    line-height: 1.3;
+    margin: 9px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.indicador small {
+    color: var(--texto-secundario);
+    font-size: 11px;
+}
+
+.indicador-positivo {
+    border-top-color: var(--verde);
+}
+
+.indicador-positivo strong {
+    color: var(--verde);
+}
+
+.indicador-negativo {
+    border-top-color: var(--vermelho);
+}
+
+.indicador-negativo strong {
+    color: var(--vermelho);
+}
+
+#municipios-estaveis {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--texto-secundario);
+}
+
+/* TABELA E GRÁFICO ACUMULADO */
+
+.grade-analise {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+    align-items: stretch;
+}
+
+/* TABELA DO RANKING */
+
+.tabela-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabela-ranking {
+    width: 100%;
+    min-width: 480px;
+    border-collapse: collapse;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.tabela-ranking thead {
+    background: var(--azul-principal);
+    color: var(--branco);
+}
+
+.tabela-ranking th {
+    padding: 11px 9px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tabela-ranking th:nth-child(2) {
+    text-align: left;
+}
+
+.tabela-ranking td {
+    padding: 10px 9px;
+    border-bottom: 1px solid var(--borda);
+    text-align: center;
+}
+
+.tabela-ranking td:nth-child(2) {
+    text-align: left;
+    font-weight: 600;
+}
+
+.tabela-ranking td:nth-child(4) {
+    color: var(--azul-principal);
+    font-weight: 700;
+    background: #F0F6FD;
+    border-left: 1px solid #D6E6F7;
+    border-right: 1px solid #D6E6F7;
+}
+
+.tabela-ranking tbody tr:nth-child(even) {
+    background: #F7F9FC;
+}
+
+.tabela-ranking tbody tr:hover {
+    background: #EAF2FB;
+}
+
+/* CORES DE EVOLUÇÃO */
+
+.positivo {
+    color: var(--verde) !important;
+    font-weight: 700;
+}
+
+.negativo {
+    color: var(--vermelho) !important;
+    font-weight: 700;
+}
+
+.neutro {
+    color: var(--cinza) !important;
+    font-weight: 600;
+}
+
+/* ETIQUETAS DE DESEMPENHO */
+
+.badge-evolucao {
+    display: inline-block;
+    min-width: 55px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.badge-evolucao.positivo {
+    background: var(--verde-claro);
+}
+
+.badge-evolucao.negativo {
+    background: var(--vermelho-claro);
+}
+
+.badge-evolucao.neutro {
+    background: #EDF1F5;
+}
+
+/* GRÁFICO DE EVOLUÇÃO ACUMULADA */
+
+.grafico-acumulado {
+    position: relative;
+    width: 100%;
+    height: 470px;
+}
+
+.grafico-acumulado canvas {
+    max-width: 100%;
+}
+
+/* HISTÓRICO DOS MUNICÍPIOS */
+
+#historico {
+    margin-bottom: 30px;
+}
+
+.grade-historico {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.cartao-historico {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: var(--sombra);
+    min-width: 0;
+    transition: box-shadow 0.2s;
+}
+
+.cartao-historico:hover {
+    box-shadow: 0 5px 15px rgba(15, 40, 70, 0.10);
+}
+
+.cabecalho-historico {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.cabecalho-historico h3 {
+    color: var(--azul-principal);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.posicao-historico {
+    font-size: 11px;
+    color: var(--azul-principal);
+    font-weight: 700;
+    background: var(--azul-claro);
+    padding: 5px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+.grafico-historico {
+    position: relative;
+    height: 145px;
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.grafico-historico canvas {
+    max-width: 100%;
+}
+
+/* POSIÇÕES DE CADA MÊS */
+
+.meses-historico {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+    margin-bottom: 15px;
+}
+
+.mes-historico {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 5px 2px;
+    background: #F4F7FB;
+    border-radius: 3px;
+    font-size: 10px;
+}
+
+.mes-historico span {
+    color: var(--texto-secundario);
+    font-size: 9px;
+}
+
+.mes-historico strong {
+    color: var(--azul-principal);
+    font-size: 11px;
+}
+
+/* COMPARAÇÃO ENTRE OS MESES */
+
+.comparacao-historico {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    border-top: 1px solid var(--borda);
+    padding-top: 12px;
+}
+
+.comparacao-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.comparacao-item span {
+    color: var(--texto-secundario);
+    font-size: 10px;
+}
+
+.comparacao-item strong {
+    color: var(--azul-principal);
+    font-size: 19px;
+}
+
+.seta-comparacao {
+    font-size: 18px;
+    color: #94A3B8;
+}
+
+/* LEGENDA */
+
+.legenda {
+    margin-bottom: 20px;
+    padding: 16px 20px;
+}
+
+.legenda h3 {
+    font-size: 13px;
+    color: var(--azul-principal);
+    margin-bottom: 10px;
+}
+
+.itens-legenda {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    font-size: 12px;
+}
+
+/* FONTE DOS DADOS */
+
+.fonte-dados {
+    color: var(--texto-secundario);
+    font-size: 11px;
+    line-height: 1.8;
+    border-top: 1px solid var(--borda);
+    padding-top: 14px;
+}
+
+/* RODAPÉ INSTITUCIONAL */
+
+.rodape {
+    background: var(--azul-escuro);
+    color: var(--branco);
+    padding: 28px 5%;
+    border-top: 4px solid var(--azul-principal);
+}
+
+.rodape-conteudo {
+    max-width: 1500px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.rodape h3 {
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.rodape p {
+    color: #E0E7FF;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.rodape a {
+    display: inline-block;
+    margin-top: 8px;
+    color: var(--branco);
+    font-size: 12px;
+    text-decoration: underline;
+}
+
+/* RESPONSIVIDADE - NOTEBOOKS */
+
+@media (max-width: 1250px) {
+
+    .grade-historico {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grade-analise {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* RESPONSIVIDADE - TABLETS */
+
+@media (max-width: 900px) {
+
+    .grade-indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grade-historico {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grade-filtros {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .identidade-texto h1 {
+        font-size: 24px;
+    }
+
+    .identidade {
+        flex-wrap: wrap;
+    }
+
+}
+
+/* RESPONSIVIDADE - CELULARES */
+
+@media (max-width: 600px) {
+
+    .cabecalho {
+        padding: 22px 5%;
+    }
+
+    .identidade {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .identidade-texto h1 {
+        font-size: 22px;
+    }
+
+    .periodo-atual {
+        font-size: 11px;
+        padding: 8px 12px;
+    }
+
+    .menu {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 5px;
+        padding: 8px 12px;
+    }
+
+    .menu a {
+        font-size: 11px;
+        padding: 9px 12px;
+        white-space: nowrap;
+    }
+
+    .container {
+        width: 94%;
+        margin-top: 20px;
+    }
+
+    .apresentacao h2 {
+        font-size: 21px;
+    }
+
+    .grade-filtros {
+        grid-template-columns: 1fr;
+    }
+
+    .grade-indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .indicador {
+        min-height: 130px;
+        padding: 12px;
+    }
+
+    .indicador strong {
+        font-size: 25px;
+    }
+
+    .indicador span {
+        font-size: 11px;
+    }
+
+    .grade-historico {
+        grid-template-columns: 1fr;
+    }
+
+    .painel {
+        padding: 14px;
+    }
+
+    .titulo-secao h2 {
+        font-size: 17px;
+    }
+
+    .grafico-acumulado {
+        height: 440px;
+    }
+
+    .grafico-historico {
+        height: 180px;
+    }
+
+    .rodape-conteudo {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .itens-legenda {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+}
+
+/* ==========================================
+   EMBLEMAS INSTITUCIONAIS DA JUCEPI
+========================================== */
+
+/* Emblema do cabeçalho */
+
+.emblema-cabecalho {
+    width: 65px;
+    height: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.identidade {
+    justify-content: flex-start;
+    gap: 18px;
+}
+
+.identidade-texto {
+    flex: 1;
+}
+
+.periodo-atual {
+    margin-left: auto;
+}
+
+/* Emblema do rodapé */
+
+.emblema-rodape {
+    width: 75px;
+    height: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.rodape-conteudo {
+    align-items: center;
+    justify-content: flex-start;
+    gap: 20px;
+}
+
+.rodape-conteudo > div:last-child {
+    margin-left: auto;
+    text-align: right;
+}
+
+/* Ajustes para celulares */
+
+@media (max-width: 600px) {
+
+    .emblema-cabecalho {
+        width: 48px;
+    }
+
+    .identidade {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .identidade-texto {
+        min-width: 180px;
+    }
+
+    .periodo-atual {
+        margin-left: 0;
+    }
+
+    .emblema-rodape {
+        width: 60px;
+    }
+
+    .rodape-conteudo {
+        align-items: flex-start;
+    }
+
+    .rodape-conteudo > div:last-child {
+        margin-left: 0;
+        text-align: left;
+    }
+
+}
+
